@@ -72,6 +72,7 @@ export interface SupportRequest {
   preferredContactTime: string
   safeToContact: boolean
   safeContactInstructions: string
+  routeAroundImplicated?: boolean
   consentConfirmed: boolean
   status: SupportRequestStatus
   createdAt: string
@@ -97,6 +98,7 @@ export interface SupportRequestDraft {
   preferredContactTime: string
   safeToContact: boolean
   safeContactInstructions: string
+  routeAroundImplicated?: boolean
   consentConfirmed: boolean
 }
 // Specialised request draft that requires an explicit retaliation route preference.

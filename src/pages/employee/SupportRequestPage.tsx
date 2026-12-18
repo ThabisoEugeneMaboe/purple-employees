@@ -100,6 +100,7 @@ const initialDraft: SupportRequestDraft = {
   preferredContactTime: contactTimes[0],
   safeToContact: true,
   safeContactInstructions: '',
+  routeAroundImplicated: false,
   consentConfirmed: false,
 }
 
@@ -511,10 +512,25 @@ function SupportRequestPage() {
               <h3><ShieldCheck size={18} /> Confidentiality and information sharing</h3>
               <p>
                 Your request is intended for the authorised support person or
-                provider responsible for the pathway you selected. It should
-                not automatically be made available to your line manager or
-                to a person named in your concern.
+                provider responsible for the pathway you selected. You can
+                expect an acknowledgement within one working day. It is not
+                copied into HR files, team calendars, or performance reports,
+                and it is not shown to your line manager or to a person named
+                in your concern.
               </p>
+              <label className="consent-option">
+                <input
+                  type="checkbox"
+                  checked={Boolean(draft.routeAroundImplicated)}
+                  onChange={(event) =>
+                    updateDraft('routeAroundImplicated', event.target.checked)
+                  }
+                />
+                <span>
+                  A manager or HR contact is implicated. Route this request
+                  around them.
+                </span>
+              </label>
               <p>
                 Information may need to be shared with an appropriate person
                 where there is a serious safety concern, a legal obligation,

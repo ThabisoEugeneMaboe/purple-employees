@@ -55,9 +55,10 @@ function AdministrationPage() {
         <div className="privacy-banner-content">
           <strong>Separated access</strong>
           <p>
-            This view shows organisational volume and status only. Personal
-            messages, private notes and uploaded IOD documents stay in the
-            employee and responder workspaces.
+            This view shows organisational volume and status only. Wellness
+            conversations are not copied into HR files, team calendars, or
+            performance reports. Personal messages, private notes and uploaded
+            IOD documents stay in the employee and responder workspaces.
           </p>
         </div>
       </div>

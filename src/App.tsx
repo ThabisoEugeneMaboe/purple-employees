@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BookOpen,
   BriefcaseBusiness,
+  CalendarDays,
   CheckCircle2,
   ChevronRight,
   CircleHelp,
@@ -10,6 +11,7 @@ import {
   Heart,
   Home,
   LogOut,
+  Megaphone,
   Menu,
   MessageCircle,
   ShieldCheck,
@@ -36,6 +38,11 @@ import IodEmergencyPage from './pages/employee/IodEmergencyPage'
 import RequestReceivedPage from './pages/employee/RequestReceivedPage'
 import MySupportPage from './pages/employee/MySupportPage'
 import MyFollowUpsPage from './pages/employee/MyFollowUpsPage'
+import EmployeeHomePage from './pages/employee/EmployeeHomePage'
+import DiaryPage from './pages/workplace/DiaryPage'
+import { NewsPage, NoticeDetailPage, NoticesPage, PublishNoticePage } from './pages/workplace/FeedPages'
+import { AbsencePage, AbsenceReviewPage, HrPage, LeavePage, VaultPage } from './pages/workplace/HrPages'
+import { PeopleHome, SupervisorPage } from './pages/workplace/StaffPages'
 import { getSupportRequests } from './data/supportRequests'
 import LoginPage from './pages/login/LoginPage'
 import AdministrationPage from './pages/admin/AdministrationPage'
@@ -56,6 +63,8 @@ const navigationByRole = {
       title: 'WORKSPACE',
       items: [
         { label: 'Home', icon: Home, path: '/' },
+        { label: 'Diary', icon: CalendarDays, path: '/diary' },
+        { label: 'Notices', icon: Megaphone, path: '/notices' },
         { label: 'My support', icon: MessageCircle, path: '/my-support' },
         { label: 'My follow-ups', icon: ClipboardList, path: '/follow-ups' },
       ],
@@ -100,11 +109,43 @@ const navigationByRole = {
       ],
     },
   ],
+
+  'People Services': [
+    {
+      title: 'PEOPLE SERVICES',
+      items: [
+        { label: 'Services', icon: BriefcaseBusiness, path: '/people' },
+        { label: 'Planner', icon: CalendarDays, path: '/people/diary' },
+        { label: 'Notices', icon: Megaphone, path: '/people/notices/new' },
+      ],
+    },
+  ],
+
+  Supervisor: [
+    {
+      title: 'TEAM',
+      items: [
+        { label: 'Team status', icon: Users, path: '/supervisor' },
+      ],
+    },
+  ],
 }
 
 // Provides the breadcrumb title displayed for each recognised top-level route.
 const pageTitles: Record<string, string> = {
   '/': 'Home',
+  '/diary': 'Diary',
+  '/notices': 'Notice board',
+  '/news': 'News',
+  '/leave': 'Leave',
+  '/absence': 'Report absence',
+  '/hr': 'HR services',
+  '/vault': 'Vault',
+  '/wellness': 'Get support',
+  '/people': 'People Services',
+  '/people/diary': 'Planner',
+  '/people/notices/new': 'Publish a notice',
+  '/supervisor': 'Team status',
   '/my-support': 'My support',
   '/follow-ups': 'My follow-ups',
   '/im-okay': 'Wellbeing check-in',
@@ -587,10 +628,35 @@ function App() {
               path="/"
               element={
                 <RoleRoute role={session.role} allow="Employee">
+                  <EmployeeHomePage email={session.email} displayName={session.displayName} />
+                </RoleRoute>
+              }
+            />
+            <Route
+              path="/wellness"
+              element={
+                <RoleRoute role={session.role} allow="Employee">
                   <HomePage displayName={session.displayName} />
                 </RoleRoute>
               }
             />
+            <Route path="/diary" element={<RoleRoute role={session.role} allow="Employee"><DiaryPage email={session.email} /></RoleRoute>} />
+            <Route path="/notices" element={<RoleRoute role={session.role} allow="Employee"><NoticesPage email={session.email} /></RoleRoute>} />
+            <Route path="/notices/:id" element={<RoleRoute role={session.role} allow="Employee"><NoticeDetailPage email={session.email} /></RoleRoute>} />
+            <Route path="/news" element={<RoleRoute role={session.role} allow="Employee"><NewsPage email={session.email} /></RoleRoute>} />
+            <Route path="/leave" element={<RoleRoute role={session.role} allow="Employee"><LeavePage email={session.email} /></RoleRoute>} />
+            <Route path="/absence" element={<RoleRoute role={session.role} allow="Employee"><AbsencePage email={session.email} /></RoleRoute>} />
+            <Route path="/hr" element={<RoleRoute role={session.role} allow="Employee"><HrPage email={session.email} /></RoleRoute>} />
+            <Route path="/vault" element={<RoleRoute role={session.role} allow="Employee"><VaultPage email={session.email} /></RoleRoute>} />
+            <Route path="/people" element={<RoleRoute role={session.role} allow="People Services"><PeopleHome /></RoleRoute>} />
+            <Route path="/people/diary" element={<RoleRoute role={session.role} allow="People Services"><DiaryPage email={session.email} staff /></RoleRoute>} />
+            <Route path="/people/news" element={<RoleRoute role={session.role} allow="People Services"><NewsPage email={session.email} staff /></RoleRoute>} />
+            <Route path="/people/notices/new" element={<RoleRoute role={session.role} allow="People Services"><PublishNoticePage /></RoleRoute>} />
+            <Route path="/people/notices/:id" element={<RoleRoute role={session.role} allow="People Services"><NoticeDetailPage email={session.email} staff /></RoleRoute>} />
+            <Route path="/people/leave" element={<RoleRoute role={session.role} allow="People Services"><LeavePage email={session.email} staff /></RoleRoute>} />
+            <Route path="/people/absences" element={<RoleRoute role={session.role} allow="People Services"><AbsenceReviewPage /></RoleRoute>} />
+            <Route path="/people/hr" element={<RoleRoute role={session.role} allow="People Services"><HrPage email={session.email} staff /></RoleRoute>} />
+            <Route path="/supervisor" element={<RoleRoute role={session.role} allow="Supervisor"><SupervisorPage /></RoleRoute>} />
             <Route
               path="/im-okay"
               element={

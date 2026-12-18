@@ -1,6 +1,7 @@
 import {
   ArrowLeft,
   BriefcaseBusiness,
+  CalendarDays,
   Heart,
   LockKeyhole,
   ShieldCheck,
@@ -28,8 +29,20 @@ const roleOptions: Array<{
   {
     role: 'Employee',
     title: 'Employee',
-    description: 'Request support, follow up, and look after your wellbeing.',
+    description: 'Request support, plan a shift, and read notices for your team.',
     icon: Heart,
+  },
+  {
+    role: 'People Services',
+    title: 'People Services',
+    description: 'Publish the diary, notices, and news, and review leave and certificates.',
+    icon: CalendarDays,
+  },
+  {
+    role: 'Supervisor',
+    title: 'Supervisor',
+    description: 'See team availability and absence status. Certificates stay hidden.',
+    icon: ShieldCheck,
   },
   {
     role: 'Internal Support Coordinator',
@@ -206,6 +219,12 @@ function LoginPage({
             {demo && (
               <p className="login-demo-hint">
                 Demo: {demo.email} · password <strong>demo</strong>
+                {role === 'Employee' && (
+                  <>
+                    <br />
+                    Day shift, to confirm they receive no night-shift alert: lerato@youngtech.local
+                  </>
+                )}
               </p>
             )}
           </div>

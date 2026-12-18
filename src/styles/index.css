@@ -3921,3 +3921,128 @@ a {
   }
 }
 
+.quick-actions,
+.module-links,
+.balance-row,
+.view-toggle,
+.inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 18px;
+}
+
+.quick-action,
+.module-links a,
+.balance-row button,
+.view-toggle button {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--heading);
+  text-align: left;
+}
+
+.quick-count {
+  background: var(--purple);
+  color: white;
+  border-radius: 99px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.home-fact,
+.stack-form,
+.stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-fact span,
+.stack-form p,
+.vault-row span {
+  color: var(--text-secondary);
+}
+
+.module-links {
+  margin-top: 16px;
+}
+
+.month-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.month-days span,
+.pick-days button {
+  min-height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+}
+
+.month-days .marked,
+.pick-days .marked {
+  background: var(--purple-soft);
+  border-color: var(--purple);
+}
+
+.stack-form input,
+.stack-form textarea,
+.stack-form select,
+.inline-actions input,
+.dashboard select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text-primary);
+}
+
+.stack-list {
+  margin-top: 16px;
+}
+
+.pin {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.cert-preview {
+  max-width: 220px;
+  border-radius: 12px;
+}
+
+.vault-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.balance-row button.active {
+  border-color: var(--purple);
+}
+
+@media (max-width: 700px) {
+  .employee-home .page-heading h1 {
+    font-size: 1.7rem;
+  }
+}
+

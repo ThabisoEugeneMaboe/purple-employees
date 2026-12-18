@@ -3,6 +3,8 @@ export type WorkspaceRole =
   | 'Internal Support Coordinator'
   | 'Internal Support Responder'
   | 'Administration'
+  | 'People Services'
+  | 'Supervisor'
 
 export type SessionUser = {
   email: string
@@ -26,6 +28,8 @@ export const landingPages: Record<WorkspaceRole, string> = {
   'Internal Support Coordinator': '/coordinator',
   'Internal Support Responder': '/responder',
   Administration: '/admin',
+  'People Services': '/people',
+  Supervisor: '/supervisor',
 }
 
 export const demoAccounts: DemoAccount[] = [
@@ -58,6 +62,27 @@ export const demoAccounts: DemoAccount[] = [
     displayName: 'Lebo Dlamini',
     initials: 'LD',
     role: 'Administration',
+  },
+  {
+    email: 'lerato@youngtech.local',
+    password: 'demo',
+    displayName: 'Lerato Mokoena',
+    initials: 'LM',
+    role: 'Employee',
+  },
+  {
+    email: 'people@youngtech.local',
+    password: 'demo',
+    displayName: 'Naledi Maseko',
+    initials: 'NM',
+    role: 'People Services',
+  },
+  {
+    email: 'supervisor@youngtech.local',
+    password: 'demo',
+    displayName: 'Johan Pieterse',
+    initials: 'JP',
+    role: 'Supervisor',
   },
 ]
 
